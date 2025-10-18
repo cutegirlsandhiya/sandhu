@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Food Shop</title>
+</head>
+<body style="font-family: Arial; background-color: #fff8e1; color: #333;">
+
+    <h1 style="text-align: center; color: green;">Welcome to FreshBite Food Shop</h1>
+    <p style="text-align: center;">Delicious Veg and Non-Veg food delivered to your doorstep!</p>
+    <hr>
+
+    <h2>🍀 Veg Menu</h2>
+    <ul>
+        <li>Veg Fried Rice – ₹120</li>
+        <li>Paneer Butter Masala – ₹150</li>
+        <li>Veg Burger – ₹90</li>
+        <li>Masala Dosa – ₹80</li>
+    </ul>
+
+    <h2>🍗 Non-Veg Menu</h2>
+    <ul>
+        <li>Chicken Biryani – ₹200</li>
+        <li>Grilled Chicken – ₹250</li>
+        <li>Fish Curry – ₹180</li>
+        <li>Egg Fried Rice – ₹130</li>
+    </ul>
+
+    <hr>
+    <h2>🛒 Order Form</h2>
+
+    <form method="post" action="">
+        <label>Customer Name:</label><br>
+        <input type="text" name="name" required><br><br>
+
+        <label>Choose Food Item:</label><br>
+        <select name="food">
+            <option>Veg Fried Rice</option>
+            <option>Paneer Butter Masala</option>
+            <option>Veg Burger</option>
+            <option>Masala Dosa</option>
+            <option>Chicken Biryani</option>
+            <option>Grilled Chicken</option>
+            <option>Fish Curry</option>
+            <option>Egg Fried Rice</option>
+        </select><br><br>
+
+        <label>Quantity:</label><br>
+        <input type="number" name="quantity" min="1" max="10" value="1"><br><br>
+
+        <label>Delivery Address:</label><br>
+        <textarea name="address" rows="4" cols="30"></textarea><br><br>
+
+        <input type="submit" name="submit" value="Place Order">
+        <input type="reset" value="Clear">
+    </form>
+
+    <hr>
+
+    <?php
+    // --- Simple PHP backend to show user input ---
+    if(isset($_POST['submit'])){
+        $name = htmlspecialchars($_POST['name']);
+        $food = htmlspecialchars($_POST['food']);
+        $quantity = htmlspecialchars($_POST['quantity']);
+        $address = htmlspecialchars($_POST['address']);
+
+        echo "<h2>✅ Order Received</h2>";
+        echo "<p><strong>Name:</strong> $name</p>";
+        echo "<p><strong>Food Item:</strong> $food</p>";
+        echo "<p><strong>Quantity:</strong> $quantity</p>";
+        echo "<p><strong>Address:</strong> $address</p>";
+        echo "<h3>Thank you for ordering from FreshBite! 😊</h3>";
+    }
+    ?>
+
+</body>
+</html>
